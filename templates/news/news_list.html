@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>News list</title>
+</head>
+<body>
+
+<h1>All News</h1>
+
+<ul>
+  {% for item in news %}
+    <li>
+      <a href="{% url 'news_detail_page' item.pk %}">
+        {{ item.title }}
+      </a>
+    </li>
+  {% endfor %}
+</ul>
+
+</body>
+</html>

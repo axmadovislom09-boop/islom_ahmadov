@@ -1,0 +1,64 @@
+{% extends 'news/base.html' %}
+{% load static %}
+
+{% block title %} Mahalliy xabarlar {% endblock title %}
+<style>
+    .news-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-radius: 15px;
+    }
+
+    .news-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+    }
+
+    .news-image {
+        height: 220px;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .news-card:hover .news-image {
+        transform: scale(1.1);
+    }
+
+    .card-title {
+        color: #2c3e50;
+        line-height: 1.4;
+    }
+</style>
+
+{% block content %}
+<div class="container my-5">
+
+
+    <div class="row g-4">
+        {% for news in mahalliy_yangiliklar %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0 news-card">
+                <div class="position-relative overflow-hidden">
+                    <img src="{{ news.image.url }}" class="card-img-top news-image" alt="{{ news.title }}">
+                    <span class="badge bg-primary position-absolute top-0 start-0 m-3">Yangi</span>
+                </div>
+
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold">{{ news.title|truncatechars:60 }}</h5>
+                    <p class="card-text text-muted small">
+                        {{ news.body|truncatewords:15 }}
+                    </p>
+                    <div class="mt-auto d-flex justify-content-between align-items-center">
+                        <a href="{{ news.get_absolute_url }}" class="btn btn-outline-primary btn-sm rounded-pill px-3">Batafsil</a>
+                        <small class="text-muted"><i class="far fa-calendar-alt"></i> {{ news.publish_time|date:"d.m.Y" }}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <p class="lead">Hozircha xabarlar mavjud emas.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock content %}

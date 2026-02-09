@@ -1,0 +1,66 @@
+{% extends 'news/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="breadcrumb-wrap">
+    <div class="container-fluid">
+        <ul class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home_page' %}">Home</a></li>
+            <li class="breadcrumb-item active">Contact</li>
+        </ul>
+    </div>
+</div>
+<div class="contact">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            <div class="col-md-4">
+                <h5>Biz bilan bog'lanish uchun quyidagi formani to'ldiring:</h5>
+                <div class="form">
+                    <form action="" method="POST"> {% csrf_token %}
+                        {% csrf_token %}
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <input type="text" class="form-control" placeholder="Your Name" name="name" />
+                            </div>
+                            <div class="form-group col-md-6">
+                                <input type="email" class="form-control" placeholder="Your Email" name="email" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Subject" name="message" />
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" rows="4" placeholder="Message"></textarea>
+                        </div>
+                        <div><button class="btn btn-primary" type="submit">Xabar jo'natish</button></div>
+                    </form>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3001.2345!2d69.2401!3d41.2995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDHCsDE3JzU4LjIiTiA2OcKwMTQnMjQuNCJF!5e0!3m2!1sen!2suz!4v1234567890" 
+                    frameborder="0" style="border:0; width: 100%; height: 350px;" allowfullscreen=""></iframe>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>
+                        Savollaringiz bo'lsa, biz bilan bog'laning. Bizning jamoa sizga yordam berishdan mamnun.
+                    </p>
+                    <h4><i class="fa fa-map-marker"></i> Uzbekistan, Navoi, Qiziltepa</h4>
+                    <h4><i class="fa fa-envelope"></i> samoyiddinhakimov53@gmail.com@gmail.com</h4>
+                    <h4><i class="fa fa-phone"></i> +998 88 366 79 75</h4>
+                    <div class="social">
+                        <a href=""><i class="fab fa-twitter"></i></a>
+                        <a href=""><i class="fab fa-facebook"></i></a>
+                        <a href=""><i class="fab fa-linkedin"></i></a>
+                        <a href=""><i class="fab fa-instagram"></i></a>
+                        <a href=""><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

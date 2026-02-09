@@ -1,0 +1,18 @@
+{% extends 'news/base.html' %}
+{% load static %}
+
+{% block title %}{{ news.title }}{% endblock title %}
+
+{% block content %}
+
+    <h2>{{ news.title }}</h2>
+    <h5>{{ news.publish_time }}</h5>
+    <img src="{{ news.image.url }}" alt="">
+    <p>{{ news.body }}</p>
+
+    <div class="card-footer text-center">
+        <a href="{% url 'news_update' news.id %}">Tahrirlash</a> | 
+        <a href="{% url 'news_delete' news.id %}">O'chirish</a> |
+    </div>
+
+{% endblock %}
